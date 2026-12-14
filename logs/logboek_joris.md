@@ -8,6 +8,32 @@ j.deelstra.2@st.hanze.nl
 
 ### Wat er vooraf is gebeurd
 
+We gaan deze casus ons focussen op FGFR1, een groei receptor.
+De data hebben we gehaald van [uniprot](https://www.uniprot.org/uniprotkb/P11362/entry#function).
+
+Ik doe het wildtype, Sven doet de mutatie.
+
+Van uniprot heb ik de hele sequentie. Daarna heb ik met een klein scriptje het kinase gedeelte eruit gehaald:
+
+```python
+with open("P11362.fasta.txt", "r") as f:
+    lines = f.readlines()
+
+sequence = "".join(
+    line.strip() for line in lines
+    if not line.startswith(">")
+)
+
+kinase = sequence[477:767]
+
+print("Length:", len(kinase))
+print(kinase)
+```
+
+Het kinase gedeelte heb ik door [alphafold 3](https://alphafoldserver.com/) gehaald, met de standaard instellingen.
+
+De output hiervan heb ik met gesimuleerd d.m.v. [gromit](atomistic simulations). Ook hiervoor heb ik de standaard instellingen gebruikt.
+
 ---
 
 ### Gromit output bewerken
@@ -53,4 +79,5 @@ load_traj WT-prot-fit.xtc, WT
 
 ### PyMol scripting
 
-
+Ik ben begonnen met de pymol scripting, zie commit `2e05146`.
+Ik heb paar basis dingen geschreven, zoals het eiwit en trajectory in te laden in de mutatie te highlighten.
