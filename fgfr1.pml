@@ -24,7 +24,7 @@ intra_fit MUT
 # util.cbss("all","red","yellow","green")
 
 # Mutatie anders kleuren
-select mutatie, resi 68
+select mutatie, resi 69
 show sticks, mutatie and not name N+C+O
 color green, mutatie and elem C
 
